@@ -636,6 +636,84 @@ body.hon .ha{outline:1px dashed rgba(169,139,116,.65);outline-offset:3px}
 .hbub{border-radius:16px;border-left:0;box-shadow:0 16px 34px -12px rgba(16,11,7,.65),inset 3px 0 0 var(--a-gold)}
 body.hon .ha{border-radius:18px}
 .rip{border-radius:50%}
+
+/* ═════════ liquid glass — light. Defined edges, real depth, a sheen that follows the pointer. */
+:root{
+  --glbg:linear-gradient(158deg,rgba(255,255,255,.88),rgba(255,252,247,.64) 46%,rgba(247,241,232,.58));
+  --glring:rgba(96,72,48,.24);
+  --gledge:rgba(255,255,255,.95);
+  --glsh:0 1px 2px rgba(78,58,38,.09),0 10px 22px -12px rgba(78,58,38,.26),0 36px 64px -36px rgba(78,58,38,.44);
+  --glshhi:0 2px 5px rgba(78,58,38,.1),0 18px 34px -14px rgba(78,58,38,.3),0 48px 78px -40px rgba(78,58,38,.5);
+  --blur:saturate(1.75) blur(26px);
+}
+.gl,.glb{background:var(--glbg);border:1px solid var(--glring);
+  box-shadow:var(--glsh),inset 0 1px 0 var(--gledge),inset 0 -1px 0 rgba(255,255,255,.5);
+  transition:box-shadow .34s cubic-bezier(.2,.75,.3,1),transform .34s cubic-bezier(.2,.75,.3,1),border-color .3s}
+.gl::after,.glb::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(158deg,rgba(255,255,255,.55),rgba(255,255,255,0) 44%,rgba(255,255,255,.2))}
+/* the liquid: a specular pool that tracks the cursor */
+.gl::before,.glb::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+  background:radial-gradient(240px 170px at var(--mx,50%) var(--my,0%),rgba(255,255,255,.9),rgba(255,255,255,.28) 38%,rgba(255,255,255,0) 68%);
+  opacity:0;transition:opacity .4s cubic-bezier(.2,.75,.3,1)}
+.gl:hover::before,.glb:hover::before,.gl.lq::before,.glb.lq::before{opacity:1}
+.gl>*,.glb>*{position:relative;z-index:1}
+.gl:hover,.glb:hover{border-color:rgba(124,94,35,.5);box-shadow:var(--glshhi),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.6)}
+.glb:hover{background:var(--glbg)}
+.pcard:hover,.inp:hover,.hubn:hover,.lay:hover,.jst:hover,.mod:hover{transform:translateY(-3px)}
+.lay:hover{transform:translateX(4px) translateY(-2px)}
+.gl.lite{background:linear-gradient(158deg,rgba(255,255,255,.6),rgba(252,248,242,.36));border-color:rgba(96,72,48,.15)}
+
+/* ═════════ prominence — text first, visuals behind it */
+.hero .bg::after{background:
+  linear-gradient(101deg,rgba(246,241,233,.99) 2%,rgba(246,241,233,.96) 26%,rgba(246,241,233,.5) 58%,rgba(246,241,233,.16)),
+  linear-gradient(transparent 40%,rgba(246,241,233,.97))}
+.hero h1{font-weight:300;letter-spacing:-.044em;text-shadow:0 1px 0 rgba(255,255,255,.9)}
+.hero h1 em{color:#8A6520}
+.hero .lede{color:var(--fg);font-weight:400;font-size:clamp(16px,1.62vw,19.5px);text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.sh h2{font-weight:250;color:var(--fg);text-shadow:0 1px 0 rgba(255,255,255,.75)}
+.sh h2 em{color:#8A6520}
+.sh p{color:var(--fg);font-weight:400}
+.lab{color:#6F5319;font-weight:500}
+.pcard p,.mod p,.jst p,.hubn span,.lay .tc{color:#453526}
+.blist div,.ck,.nstep p,.adet p,.notes .ld{color:#2C2117}
+.hstats b{font-weight:250;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.hstats span{color:#4A3A2D;font-weight:500}
+
+/* dividers read as engraved lines, not hairline greys */
+.shrule{height:1px;background:linear-gradient(90deg,rgba(96,72,48,.34),rgba(96,72,48,.06));
+  box-shadow:0 1px 0 rgba(255,255,255,.85)}
+.blist div,.ck,.nstep,.hitem,.gleg,.gdet,.mdh,.inp h3,.notes .lab{border-color:rgba(96,72,48,.16)!important}
+
+/* icons sit in their own glass */
+.pcard .ic,.mod .ic{background:linear-gradient(158deg,rgba(255,255,255,.92),rgba(249,243,234,.6));
+  border:1px solid rgba(96,72,48,.2);color:#7C5E23;
+  box-shadow:0 1px 2px rgba(78,58,38,.1),0 8px 16px -10px rgba(78,58,38,.4),inset 0 1px 0 #fff}
+.pcard:hover .ic,.mod:hover .ic{color:#5E4717;border-color:rgba(124,94,35,.5)}
+.pcard .ic svg,.mod .ic svg{stroke-width:1.7}
+.jst .n{background:linear-gradient(158deg,rgba(255,255,255,.92),rgba(249,243,234,.6));
+  border:1px solid rgba(96,72,48,.2);color:#7C5E23;box-shadow:inset 0 1px 0 #fff;font-weight:500}
+.rbtn{color:#4A3A2D}
+.rbtn svg{stroke-width:1.9}
+
+/* powered-by reads as a mark, not a whisper */
+.powered{padding:11px 18px;font-size:9.5px;letter-spacing:.24em;color:#3A2C1F;font-weight:600;
+  display:inline-flex;align-items:center;gap:12px}
+.powered img{height:16px;opacity:1}
+footer .yv{font-size:9.5px;color:#3A2C1F;font-weight:600}
+footer .yv img{height:16px;opacity:1}
+footer{background:linear-gradient(180deg,#F2E9DB,#EADFCD)}
+
+/* top bar: more presence against pale renders */
+.top .gl,.top .glb{background:linear-gradient(158deg,rgba(255,255,255,.93),rgba(253,250,245,.8));
+  border-color:rgba(96,72,48,.26)}
+.tnav button{color:#43342A;font-weight:600}
+.tnav button:hover{color:var(--fg)}
+.brandbar span{color:#5C4A3A;font-weight:500}
+
+/* ═════════ the bar gets out of the way going down, returns coming up */
+.top{transition:transform .42s cubic-bezier(.22,.78,.3,1),opacity .28s ease}
+body.navhide .top{transform:translateY(calc(-100% - 22px));opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.top{transition:none}}
 </style>
 
 
@@ -663,7 +741,7 @@ body.hon .ha{border-radius:18px}
   <div class="wrap">
     <div class="lab rv">Ledar Investment &nbsp;·&nbsp; Technical proposal &amp; live prototype</div>
     <h1 class="rv">Every Ledar home, <em>one</em> application.</h1>
-    <p class="lede rv">From the first search to the last service request. Buyers browse every community in six cities, walk the masterplan and the villa, compare units, shortlist, enquire and book a visit; owners follow their home being built, take handover, log a snag and raise a ticket &mdash; without leaving the app, and without your sales team re-keying a thing. Payments, offers and contracts stay with your people, where they belong.</p>
+    <p class="lede rv">Buyers browse six cities, walk the masterplan and the villa, shortlist, enquire, book a visit. Owners watch their home being built, take handover, raise a ticket. Payments, offers and contracts stay with your people.</p>
     <div class="herorow">
       <div class="hbtns rv">
         <button class="hb glb pri" data-jump="prototype"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> Open the live prototype</button>
@@ -681,7 +759,7 @@ body.hon .ha{border-radius:18px}
     <div class="sh rv">
       <div class="shtop"><span class="shn">01</span><span class="lab">What we propose</span><span class="shrule"></span></div>
       <h2>A native app that runs on the platform you are <em>already</em> building.</h2>
-      <p>Ledar has already commissioned the digital sales platform: masterplans, 140 aerial 360&deg; points, 13 interior tours, the unit inventory and the two-way CRM link. The app does not rebuild any of that. It is a second front door onto the same engine &mdash; which is why it is faster and cheaper to build than a mobile app normally is, and why it stays in step with the website on day one and every day after.</p>
+      <p>Masterplans, 140 aerial points, 13 interior tours, the unit inventory and the CRM link are already in production. The app rebuilds none of it &mdash; it is a second front door onto the same engine. Faster to build, and in step with the website from day one.</p>
     </div>
     <div class="g3 rv" id="ocards"></div>
     <div class="g2 rv" style="margin-top:11px" id="ocards2"></div>
@@ -704,7 +782,7 @@ body.hon .ha{border-radius:18px}
     <div class="sh rv">
       <div class="shtop"><span class="shn">03</span><span class="lab">Live &amp; interactive</span><span class="shrule"></span></div>
       <h2>Tap through it. This is the app, not a picture of it.</h2>
-      <p>Twenty-four working screens in Ledar's identity, using Ledar's real communities, models and renders. Swipe between screens, open the sheets, feel the haptics. Turn <b>Hints</b> on and every element explains what it does and what we build behind it. Figures shown are sample data.</p>
+      <p>Twenty-four working screens, built on Ledar's real communities and renders. Swipe, open the sheets, feel the haptics. Turn <b>Hints</b> on and every element explains itself. Figures are sample data.</p>
       <div class="hbanner" style="margin-top:22px">Hints are on. Numbered markers appear over the screen and across this page &mdash; tap any one to see what it does and what we develop behind it.</div>
     </div>
   </div>
@@ -766,7 +844,7 @@ body.hon .ha{border-radius:18px}
     <div class="sh rv">
       <div class="shtop"><span class="shn">04</span><span class="lab">What it does</span><span class="shrule"></span></div>
       <h2>Seven modules. Thirty-six features. Every one tied to a screen.</h2>
-      <p>Tap a module to open its feature list, then tap a feature to see the screen that delivers it.</p>
+      <p>Tap a module for its features, then a feature for the screen that delivers it.</p>
     </div>
     <div class="mods rv" id="mods"></div>
     <div class="mdet gl" id="mdet"></div>
@@ -797,7 +875,7 @@ body.hon .ha{border-radius:18px}
     <div class="sh rv">
       <div class="shtop"><span class="shn">06</span><span class="lab">Delivery</span><span class="shrule"></span></div>
       <h2>Seven stages. 90 working days, run in parallel.</h2>
-      <p>Tap any bar for its deliverables and gate. Release&nbsp;1 puts everything that sells in buyers' hands within a quarter, while Release&nbsp;2 &mdash; ownership, handover and service &mdash; is still being wired to the project delivery system.</p>
+      <p>Tap any bar for its deliverables and gate. Release&nbsp;1 puts everything that sells in buyers' hands within a quarter; Release&nbsp;2 follows with ownership, handover and service.</p>
     </div>
     <div class="gwrap gl rv">
       <div class="gt" id="gt"></div>
@@ -816,7 +894,7 @@ body.hon .ha{border-radius:18px}
     <div class="sh rv">
       <div class="shtop"><span class="shn">07</span><span class="lab">What we need from Ledar</span><span class="shrule"></span></div>
       <h2>Five decisions and five packages.</h2>
-      <p>Most of it already exists inside Ledar. None of it needs to arrive at once &mdash; only the first two groups gate the start.</p>
+      <p>Most of it already exists inside Ledar. Only the first two groups gate the start.</p>
     </div>
     <div class="g3 rv" id="inputs3"></div>
   </div>
@@ -827,7 +905,7 @@ body.hon .ha{border-radius:18px}
     <div class="sh rv">
       <div class="shtop"><span class="shn">08</span><span class="lab">Scope boundary</span><span class="shrule"></span></div>
       <h2>What this proposal <em>does not</em> cover.</h2>
-      <p>Stated plainly, because a boundary written down at the start is worth more than one argued about later. The application is a sales and service channel. It does not take money, it does not form agreements, and it does not stand between Ledar and any regulator. Everything below sits with Ledar, and YOVI commits to none of it.</p>
+      <p>A boundary written down now is worth more than one argued about later. The app is a sales and service channel: it takes no money, forms no agreements, and stands between Ledar and no regulator. Everything below sits with Ledar.</p>
     </div>
 
     <div class="g2 rv">
@@ -860,7 +938,7 @@ body.hon .ha{border-radius:18px}
 
     <div class="gl rv" style="padding:26px 28px;margin-top:11px" data-h="This is the sentence to keep. It is what makes the scope defensible on both sides.">
       <p style="font-size:16px;line-height:1.72;color:var(--fg);font-weight:300;max-width:none">
-        <b style="font-weight:600">In one line.</b> The app shows what Ledar sells, captures the buyer, hands them to a named person, and afterwards reports where their home stands. Money, contracts, compliance and the approvals that go with them remain entirely with Ledar &mdash; before this engagement, during it, and after it.</p>
+        <b style="font-weight:600">In one line.</b> The app shows what Ledar sells, captures the buyer, hands them to a named person, then reports where their home stands. Money, contracts, compliance and approvals remain entirely with Ledar.</p>
     </div>
   </div>
 </section>
@@ -871,7 +949,7 @@ body.hon .ha{border-radius:18px}
     <div class="sh rv">
       <div class="shtop"><span class="shn">09</span><span class="lab">Next steps</span><span class="shrule"></span></div>
       <h2>From this prototype to a signed scope.</h2>
-      <p>This document carries no pricing. Once Ledar confirms the scope and the release split, we issue the commercial proposal against exactly what is agreed here.</p>
+      <p>No pricing here. Once Ledar confirms the scope and the release split, we price exactly what is agreed.</p>
     </div>
     <div class="gl rv" style="padding:12px 30px" id="nsteps"></div>
   </div>
@@ -879,7 +957,7 @@ body.hon .ha{border-radius:18px}
 
 <footer>
   <div class="wrap">
-    <span>Prepared by YOVI Studios for Ledar Investment &nbsp;·&nbsp; Prototype and technical proposal &nbsp;·&nbsp; Figures and listings shown in the prototype are sample data</span>
+    <span>Prepared by YOVI Studios for Ledar Investment &nbsp;·&nbsp; Prototype and technical proposal &nbsp;·&nbsp; Prototype figures are sample data</span>
     <span class="yv">POWERED BY <img src="data:image/png;base64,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" alt="YOVI"> <span style="letter-spacing:.06em">hello@yovistudios.com</span></span>
   </div>
 </footer>
@@ -1857,13 +1935,13 @@ const HSTATS = [
 
 const OCARDS = [
   {i:'cube', t:'It runs on what you are already building',
-   p:'Masterplans, 140 aerial points, 13 interior tours, the unit inventory and the two-way CRM link are already in production for the sales platform. The app consumes the same services. Nothing is produced twice, and the two channels cannot disagree.',
+   p:'The same services already built for the sales platform. Nothing is produced twice, and the two channels cannot disagree.',
    h:'This is the commercial heart of the proposal: a mobile app normally carries the cost of building its own content pipeline and its own inventory service. Ledar has already paid for both.'},
   {i:'door', t:'One codebase, iOS and Android',
-   p:'A single cross-platform build published to both stores, with native behaviour where it matters — gyroscope tours, biometric unlock, push notifications and offline reading on site. One team, one release cycle, two stores.',
+   p:'One cross-platform build, both stores. Native where it matters: gyroscope tours, biometrics, push, offline reading on site.',
    h:'React Native with native modules for the 360° viewers. It halves the build and, more importantly, halves every change you ask for afterwards.'},
   {i:'lock', t:'No money, no contracts, no paperwork',
-   p:'The app sells and it serves. It does not process payments, issue offers, generate contracts or hold documents. Everything commercial, contractual or legal stays with Ledar’s sales, finance and legal teams — the app hands the buyer to a named person and then reports status back.',
+   p:'The app sells and serves. No payments, offers, contracts or documents — all of that stays with Ledar’s own teams. The app hands the buyer to a named person, then reports status back.',
    h:'This is a deliberate scope boundary, set by Ledar. It removes the payment gateway, SADAD, e-signature, ZATCA and the contract engine from the build — which is why this proposal is 24 screens and 90 days rather than 30 and 110.'}
 ];
 
@@ -1962,10 +2040,10 @@ const GANTT = [
 
 const RELEASES = [
   {t:'Release 1 · everything that sells', w:'Weeks 1–13',
-   p:'Marketplace, map, city and project pages, masterplan, aerial and interior tours, unit records, search, compare, the assistant, enquiry, visit booking and the request timeline. This half depends only on content and the CRM — both already in hand.',
+   p:'Marketplace, map, project pages, masterplan, tours, unit records, search, compare, the assistant, enquiry, visit booking and the request timeline. Depends only on content and the CRM — both in hand.',
    h:'Shipping this first means the app is selling within a quarter, while the ownership half is still being wired to the delivery system. It is the single most useful recommendation in this document.'},
   {t:'Release 2 · own, serve, keep', w:'Weeks 10–18',
-   p:'The four-stage ownership tracker, construction updates, stage notifications, handover and snagging, the service catalogue, ticketing and loyalty. No payments, no contracts and no document wallet — by design.',
+   p:'Ownership tracker, construction updates, stage notifications, handover and snagging, services, ticketing and loyalty. No payments, contracts or documents — by design.',
    h:'This half is gated by two things only Ledar can supply: the construction milestone definitions and the service catalogue. Separating it protects the launch date of the first half.'}
 ];
 
@@ -2525,6 +2603,69 @@ showLayer(0);
 showGantt(0);
 const hash = location.hash.replace('#','');
 go(S[hash] ? hash : 'splash', false, 0);
+
+/* ── liquid: the specular pool follows the pointer across any glass surface ── */
+(function(){
+  const SEL = '.gl,.glb';
+  let el = null, px = 0, py = 0, queued = false;
+  function paint(){
+    queued = false;
+    if(!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', ((px - r.left) / r.width * 100).toFixed(1) + '%');
+    el.style.setProperty('--my', ((py - r.top) / r.height * 100).toFixed(1) + '%');
+  }
+  addEventListener('pointermove', e => {
+    if(e.pointerType === 'touch') return;
+    const t = e.target.closest ? e.target.closest(SEL) : null;
+    if(t !== el){
+      if(el){ el.classList.remove('lq'); el.style.removeProperty('--mx'); el.style.removeProperty('--my'); }
+      el = t;
+      if(el) el.classList.add('lq');
+    }
+    if(!el) return;
+    px = e.clientX; py = e.clientY;
+    if(!queued){ queued = true; requestAnimationFrame(paint); }
+  }, {passive:true});
+  addEventListener('pointerleave', () => { if(el){ el.classList.remove('lq'); el = null; } }, {passive:true});
+  // touch: a brief pool where the finger lands
+  addEventListener('pointerdown', e => {
+    if(e.pointerType !== 'touch') return;
+    const t = e.target.closest ? e.target.closest(SEL) : null;
+    if(!t) return;
+    const r = t.getBoundingClientRect();
+    t.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+    t.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    t.classList.add('lq');
+    setTimeout(() => t.classList.remove('lq'), 620);
+  }, {passive:true});
+})();
+
+
+/* ── the top bar retreats on the way down and comes back on the way up ── */
+(function(){
+  const body = document.body;
+  let last = scrollY, ticking = false;
+  function run(){
+    ticking = false;
+    const y = scrollY, dy = y - last;
+    if(Math.abs(dy) < 5) return;
+    if(y < 120 || $('#sheet').classList.contains('on')) body.classList.remove('navhide');
+    else if(dy > 0) body.classList.add('navhide');
+    else body.classList.remove('navhide');
+    last = y;
+  }
+  addEventListener('scroll', () => { if(!ticking){ ticking = true; requestAnimationFrame(run); } }, {passive:true});
+  // any jump to a section brings it straight back
+  addEventListener('hashchange', () => body.classList.remove('navhide'));
+  // reaching for the top of the screen brings it back without scrolling
+  addEventListener('pointermove', e => {
+    if(e.clientY < 90 && body.classList.contains('navhide')){ body.classList.remove('navhide'); last = scrollY; }
+  }, {passive:true});
+  $$('[data-jump]').forEach(b => b.addEventListener('click', () => {
+    body.classList.remove('navhide'); last = scrollY;
+  }));
+})();
 
 </script>
 
