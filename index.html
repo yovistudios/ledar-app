@@ -2550,17 +2550,22 @@ $('#r-tour').addEventListener('click', ()=>{
 });
 
 /* reveal + count-up */
+function reveal(el){
+  if(el.classList.contains('in')) return;
+  el.classList.add('in'); rev.unobserve(el);
+  el.querySelectorAll('[data-count]').forEach(n=>{
+    const to = +n.dataset.count; let t0=null;
+    const run = ts => { t0 = t0||ts; const p = Math.min((ts-t0)/1100, 1);
+      n.textContent = Math.round(to * (1-Math.pow(1-p,3)));
+      if(p<1) requestAnimationFrame(run); };
+    requestAnimationFrame(run); });
+}
 const rev = new IntersectionObserver(es=>{
-  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); rev.unobserve(e.target);
-    e.target.querySelectorAll('[data-count]').forEach(n=>{
-      const to = +n.dataset.count; let t0=null;
-      const run = ts => { t0 = t0||ts; const p = Math.min((ts-t0)/1100, 1);
-        n.textContent = Math.round(to * (1-Math.pow(1-p,3)));
-        if(p<1) requestAnimationFrame(run); };
-      requestAnimationFrame(run); });
-  }});
-}, {rootMargin:'0px 0px -12% 0px'});
+  es.forEach(e=>{ if(e.isIntersecting) reveal(e.target); });
+}, {rootMargin:'0px 0px -10% 0px'});
 $$('.rv').forEach(el=>rev.observe(el));
+/* anything already on screen at rest shows immediately */
+$$('.rv').forEach(el=>{ if(el.getBoundingClientRect().top < innerHeight) reveal(el); });
 
 const spy = new IntersectionObserver(es=>{
   es.forEach(e=>{ if(e.isIntersecting)
