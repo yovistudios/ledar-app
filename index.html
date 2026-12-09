@@ -929,7 +929,7 @@ body.navhide .top{transform:translateY(calc(-100% - 22px));opacity:0;pointer-eve
     <div class="sh rv">
       <div class="shtop"><span class="shn">08</span><span class="lab">Scope boundary</span><span class="shrule"></span></div>
       <h2>What this proposal <em>does not</em> cover.</h2>
-      <p>A boundary written down now is worth more than one argued about later. The app is a sales and service channel: it takes no money, forms no agreements, and stands between Ledar and no regulator. Everything below sits with Ledar.</p>
+      <p>A boundary written down now is worth more than one argued about later. The app is a sales and service channel: it takes no money, forms no agreements, and stands between Ledar and no regulator. It displays the documents Ledar issues; it creates none of them.</p>
     </div>
 
     <div class="g2 rv">
@@ -938,14 +938,24 @@ body.navhide .top{transform:translateY(calc(-100% - 22px));opacity:0;pointer-eve
         <div class="blist" style="margin-top:14px">
           <div>Payment processing of any kind &mdash; no gateway, no mada, Apple&nbsp;Pay or card, no SADAD, no bank transfer handling</div>
           <div>Offers, quotations, discounts, payment plans or instalment schedules</div>
-          <div>Contracts, annexes, e-signature, sealing or any binding step</div>
-          <div>Identity verification for contracting, including Nafath</div>
-          <div>Invoices, receipts, statements, tax documents or ZATCA e&#8209;invoicing</div>
+          <div>Creating or signing any document &mdash; no contract generation, no e-signature, no Nafath</div>
+          <div>Invoices and tax documents &mdash; produced by Ledar's finance systems, never by the app</div>
           <div>ERP and finance reconciliation, escrow and wafi reporting</div>
-          <div>A document wallet or any storage of legal or financial records</div>
+          <div>Interactive masterplan and 360&deg; aerial or interior tours &mdash; the marketplace is a listing</div>
         </div>
       </div>
 
+      <div class="pcard gl" data-h="The vault displays. It never generates, signs or alters a document — which is what keeps it on the right side of the boundary above.">
+        <h3>In scope, with a limit</h3>
+        <div class="blist" style="margin-top:14px">
+          <div><b>The owner document vault is in.</b> Contract and annexes, receipts, warranties, drawings and the handover report, filed automatically from Ledar's own systems</div>
+          <div>Read-only by design &mdash; the app shows documents, it does not produce, sign or change them</div>
+          <div>Secure share links with expiry, for a bank or an advisor, logged against the owner's record</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="g2 rv" style="margin-top:11px">
       <div class="pcard gl" data-h="These are the things that cost money and time outside the build, and they are nobody's to carry but the owner's. We flag them now so they are budgeted rather than discovered.">
         <h3>Ledar's responsibility</h3>
         <div class="blist" style="margin-top:14px">
@@ -1629,31 +1639,35 @@ S.documents = {
 
 S.notify = {
   stage:'own', name:'Notifications', tab:'acct',
-  lede:'The reason an app earns its place on a phone: it tells the buyer things they want to know, and nothing else.',
-  does:['Sees construction, visit and service notices in one inbox','Opens the thing the notice is about, in one tap','Turns categories off without turning everything off'],
-  build:['In-app inbox mirroring every push notification sent','Categories: construction, visits, service, new releases','Per-category preferences, honoured strictly','Segmented campaign sends controlled by Ledar’s marketing team','Deep links so every notice opens the exact screen it refers to','Arabic and English templates, one approval workflow'],
+  lede:'The reason an app earns its place on a phone: it tells the owner things they want to know, and nothing else — including a newsletter written for their building, not for everyone.',
+  does:['Sees construction, visit and service notices in one inbox','Reads the newsletter for their own project or building','Opens the thing the notice is about, in one tap','Turns categories off without turning everything off'],
+  build:['In-app inbox mirroring every push notification sent','Categories: construction, visits, service, newsletters, new releases','Per-category preferences, honoured strictly','Newsletters addressed by project, by building, or to one named owner','Segmented campaign sends controlled by Ledar’s marketing team','Deep links so every notice opens the exact screen it refers to','Arabic and English templates, one approval workflow'],
   data:['Notification service','CRM segments','Content management'],
   hints:[
     {k:'inbox', t:'Nothing is only a push', d:'Every notification also lands in the inbox. A buyer who dismisses a push does not lose the message — and your team never hears "I was never told".'},
     {k:'cat', t:'Categories, honoured', d:'A buyer who turns off marketing keeps getting construction and visit notices. Respecting that distinction is what keeps notifications enabled at all.'},
     {k:'deep', t:'Every notice opens its screen', d:'A construction notice opens the progress screen. A visit notice opens the booking. Nothing dead-ends on the home screen.'},
-    {k:'seg', t:'Campaigns Ledar controls', d:'Marketing can send to a segment — "everyone saved at Dar Al Worood", "everyone with a visit but no enquiry" — from an admin screen, without us.'}
+    {k:'prefs', t:'Preferences the app honours', d:'Channel and category per owner, respected strictly. An owner who turns off marketing still receives construction and service notices.'},
+    {k:'seg', t:'Newsletters, addressed properly', d:'Marketing choose the audience — every owner at Dar Al Ruba, every owner in Building C, or one named owner — and send from an admin screen without us. A notice about a lift is read by the people who use that lift.'}
   ],
   html(){ return `
   ${bar('Notifications',{back:false})}
   <div class="pad">
-    <div class="ha" data-k="cat"><div class="fin"><button class="on">All</button><button>Construction</button><button>Visits</button><button>Service</button><button>New releases</button></div></div>
+    <div class="ha" data-k="cat"><div class="fin"><button class="on">All</button><button>Construction</button><button>Newsletters</button><button>Visits</button><button>Service</button></div></div>
     <div class="ha" data-k="inbox" style="margin-top:11px">
       ${[['Your home moved to finishes','Villa A-14 · new site photos','Today','p-i','progress'],
          ['Slab completed at Dar Al Ruba','New progress photos available','Today','p-i','progress'],
-         ['Visit confirmed · Monday 11:30','Dar Al Ruba sales office','2 Mar','p-ok','visit'],
+         ['Dar Al Ruba · December newsletter','Landscaping works, gate access, Ramadan hours','2 Mar','p-n','notify'],
          ['A unit matching your saved search','Villa B-11 · corner · north','28 Feb','p-n','search']].map(n=>
       `<div class="card tap" style="margin-top:8px" data-go="${n[4]}"><div class="cb row">
         <div class="ib">${ic('bell')}</div><div class="gr"><div class="t2">${n[0]}</div><div class="sb">${n[1]}</div></div>
         <div style="text-align:right"><div class="sb mono">${n[2]}</div></div></div></div>`).join('')}
     </div>
     ${C('deep',`<div class="cb"><div class="t2">Every notice is a shortcut</div><div class="sb">Tapping a notice opens the progress screen, the visit or the unit it refers to — never a generic home screen.</div></div>`)}
-    ${C('seg',`<div class="cb row"><div class="ib">${ic('user')}</div><div class="gr"><div class="t2">Notification preferences</div><div class="sb">Choose categories and channels</div></div><span style="color:#A98B74">${ic('chev',14)}</span></div>`,'tap')}
+    ${C('seg',`<div class="cb"><div class="t2">Newsletters you receive</div>
+      <div class="chipsin" style="margin-top:9px"><button class="on">Dar Al Ruba</button><button class="on">Building C</button><button>All Ledar news</button></div>
+      <div class="note">Ledar addresses a newsletter to a project, a building, or one owner. You choose which reach you.</div></div>`)}
+    ${C('prefs',`<div class="cb row"><div class="ib">${ic('user')}</div><div class="gr"><div class="t2">Notification preferences</div><div class="sb">Choose categories and channels</div></div><span style="color:#A98B74">${ic('chev',14)}</span></div>`,'tap')}
     <div style="height:16px"></div>
   </div>`;}
 };
@@ -1700,12 +1714,13 @@ S.loyalty = {
   stage:'own', name:'Loyalty & referrals', tab:'acct',
   lede:'The cheapest buyer Ledar will ever acquire is the brother-in-law of an owner who is happy. This screen makes that measurable.',
   does:['Earns status for milestones they already complete','Refers someone with a link that is actually tracked','Redeems rewards worth having','Gets a reason to come back for a second property'],
-  build:['Tiered programme driven by real events: purchase, handover, referral','Referral links attributed end to end, from first tap to the introduction Ledar records','Rewards catalogue Ledar controls — upgrades, service credits, priority scheduling','Referral commission or benefit rules configurable per campaign','Full attribution reporting in the CRM'],
+  build:['Tiered programme driven by real events: purchase, handover, referral','Referral links attributed end to end, from first tap to the introduction Ledar records','Rewards catalogue Ledar controls — upgrades, service credits, priority scheduling','Partnerships: discounts with furnishing, landscaping and maintenance partners','Referral commission or benefit rules configurable per campaign','Full attribution reporting in the CRM'],
   data:['CRM','Loyalty engine','Finance system','Campaign rules'],
   hints:[
     {k:'tier', t:'Status earned, not bought', d:'Tiers move on events Ledar already records — purchase, payments on time, referrals that convert. Nothing new to administer.'},
     {k:'ref', t:'Referrals you can actually attribute', d:'A link, tracked from the first tap to the introduction your sales team records. Most developer referral schemes fail because nobody can prove who introduced whom.'},
     {k:'rew', t:'Rewards worth redeeming', d:'Finish upgrades, service credits, fee waivers — things Ledar can fund from margin rather than cash, and that owners genuinely want.'},
+    {k:'partners', t:'Partnerships, not vouchers', d:'Ledar negotiates a rate with a furnishing, landscaping or maintenance partner; the app shows the offer and the member code to a verified owner. No money moves through the app.'},
     {k:'second', t:'Towards the second purchase', d:'An owner who already has their contract, payments and documents in your app is the easiest second sale in your pipeline. This is the screen that asks for it.'}
   ],
   html(){ return `
@@ -1726,10 +1741,16 @@ S.loyalty = {
       <div style="margin-top:9px"><div class="btn gh" data-sheet="share">Share your link</div></div></div>`)}
     ${sec('Rewards')}
     ${C('rew',`<div class="cb">
-      ${[['Kitchen finish upgrade','1,800 points','p-ok'],['One year of facility services','2,200 points','p-ok'],['Administrative fee waived','900 points','p-n']].map(r=>
+      ${[['Kitchen finish upgrade','1,800 points','p-ok'],['One year of facility services','2,200 points','p-ok'],['Priority maintenance scheduling','900 points','p-n']].map(r=>
       `<div class="row" style="padding:9px 0;border-bottom:1px dashed var(--a-line2)"><div class="ib">${ic('gift')}</div>
         <div class="gr"><div class="t2">${r[0]}</div><div class="sb">${r[1]}</div></div><span class="pill ${r[2]}">Redeem</span></div>`).join('')}
     </div>`)}
+    ${sec('Partner offers')}
+    ${C('partners',`<div class="cb">
+      ${[['Furnishing partner','15% for Ledar owners'],['Landscaping partner','10% on garden design'],['Home maintenance','Annual plan at member rate']].map(p=>
+      `<div class="row" style="padding:9px 0;border-bottom:1px dashed var(--a-line2)"><div class="ib">${ic('gift')}</div>
+        <div class="gr"><div class="t2">${p[0]}</div><div class="sb">${p[1]}</div></div><span class="pill p-n">View</span></div>`).join('')}
+      <div class="note">Partners and rates are set by Ledar. The app shows the offer and the code — it takes no payment.</div></div>`)}
     ${C('second',`<div class="cb row"><div class="ib">${ic('star')}</div><div class="gr"><div class="t2">Members’ release</div>
       <div class="sb">Early access to Dar Al Sadan before public launch</div></div><span class="pill p-w">Soon</span></div>`,'tap')}
     <div style="height:16px"></div>
@@ -1739,9 +1760,9 @@ S.loyalty = {
 S.services = {
   stage:'live', name:'Services & work orders', tab:'acct',
   lede:'After handover the app changes job: from selling the home to running it.',
-  does:['Requests a service and sees when someone is coming','Checks what is still under warranty','Rates the visit, which decides who gets the next one'],
-  build:['Service catalogue: maintenance, cleaning, landscaping, pest control, utilities','Warranty-aware routing — a defect under warranty is free and goes to the contractor','Vendor dispatch with scheduled windows and technician details','Work order lifecycle visible to the owner end to end','Rating after every visit, feeding vendor performance','Optional chargeable services as a revenue line for Ledar, quoted by your team'],
-  data:['Facility management system','Vendor directory','Warranty register','Payment gateway'],
+  does:['Requests a service and sees when someone is coming','Asks for plans, raises a warranty claim or files a complaint','Books scheduled maintenance','Rates the visit, which decides who gets the next one'],
+  build:['Service catalogue: maintenance, cleaning, landscaping, pest control, utilities','Request types: a copy of the plans, a warranty claim, or a complaint','Scheduled maintenance the owner books in advance','Warranty-aware routing — a defect under warranty is free and goes to the contractor','Vendor dispatch with scheduled windows and technician details','Work order lifecycle visible to the owner end to end','Rating after every visit, feeding vendor performance','Optional chargeable services as a revenue line for Ledar, quoted by your team'],
+  data:['Facility management system','Vendor directory','Warranty register','Document service'],
   hints:[
     {k:'cat2', t:'A catalogue, not a phone number', d:'Owners pick the service they need and see the price or the warranty position before requesting. Removes the most common reason owners call the developer.'},
     {k:'warr', t:'Warranty checked automatically', d:'The app knows what is still covered for this unit. A covered defect routes to the contractor at no charge; everything else is quoted first. No arguments at the door.'},
@@ -1776,26 +1797,29 @@ S.tickets = {
   stage:'live', name:'Complaints & tickets', tab:'acct',
   lede:'When something is wrong, the owner needs a reference number, a clock and a person. Not a hotline.',
   does:['Raises a complaint with evidence attached','Sees the response deadline and who owns it','Chats with the customer centre in the same thread','Escalates when a deadline passes'],
-  build:['Ticketing with categories, severity and photo or video evidence','Published SLA per category, with a visible countdown','Automatic routing to the responsible team and named owner','Threaded conversation with the customer centre, retained','Automatic escalation when an SLA is breached','Satisfaction survey at closure, reported by team and category'],
+  build:['Ticketing by category — plumbing, electrical, paint and other — with severity and photo or video evidence','Published SLA per category, with a visible countdown','Automatic routing by category and assignment to a named Ledar employee','Threaded conversation with the customer centre, retained','Automatic escalation when an SLA is breached','Satisfaction survey at closure, reported by team and category'],
   data:['Ticketing system','CRM','Facility management','Notification service'],
   hints:[
-    {k:'raise', t:'Evidence from the start', d:'Photo, video, room and category captured when the ticket is raised — so the first reply is a solution rather than a request for more information.'},
+    {k:'raise', t:'Category, room and evidence', d:'Plumbing, electrical, paint or other, with the room, a photograph or a short video, captured when the ticket is raised — so the first reply is a solution rather than a request for more information.'},
     {k:'sla2', t:'A published clock', d:'Each category carries a response and resolution time, visible to the owner. Publishing it is a commitment, and commitments are what complaints are really about.'},
     {k:'esc2', t:'Escalation without a phone call', d:'A breached SLA escalates automatically and tells the owner it has. The owner never has to fight their way up an organisation.'},
+    {k:'assign', t:'Assigned to a person at Ledar', d:'The ticket is routed by category into Ledar’s ticketing system and assigned to a named employee, with the visit window the owner can see. Not a queue, not a hotline.'},
     {k:'csat', t:'Closed means the owner says so', d:'A satisfaction score at closure, reported by team and category. It is how a customer centre is managed rather than merely staffed.'}
   ],
   html(){ return `
   ${bar('Customer centre',{back:false})}
   <div class="pad">
     ${C('raise',`<div class="cb"><div class="t2">Raise a ticket</div>
-      <div class="chipsin" style="margin-top:9px"><button class="on">Defect</button><button>Service</button><button>Handover</button><button>Other</button></div>
+      <div class="chipsin" style="margin-top:9px"><button class="on">Plumbing</button><button>Electrical</button><button>Paint</button><button>Other</button></div>
       <div class="hr"></div><div class="srch">${ic('plus')} Add photos or a video</div>
       <div style="margin-top:9px"><div class="btn" data-toast="Ticket TK-10295 raised · response within 4 hours">Submit</div></div></div>`)}
     ${sec('Open tickets')}
     ${C('sla2',`<div class="cb"><div class="row"><div class="gr"><div class="t2">TK-10294 · Water pressure, master bath</div>
-      <div class="sb">Raised 5 Jan · owner: Facilities team</div></div><span class="pill p-w">Resolve by 9 Jan</span></div>
+      <div class="sb">Plumbing · raised 5 Jan · assigned to Saeed Al Harbi</div></div><span class="pill p-w">Resolve by 9 Jan</span></div>
       <div class="prog" style="margin-top:10px"><i style="width:64%"></i></div>
       <div class="note">Response within 4 hours · resolution within 4 days for this category.</div></div>`)}
+    ${C('assign',`<div class="cb row"><div class="ib" style="width:34px;height:34px;border-radius:50%;background:#2E241B;color:var(--a-gold);font-family:var(--m);font-size:11px">SH</div>
+      <div class="gr"><div class="t2">Saeed Al Harbi</div><div class="sb">Facilities team · assigned by category · visit Thu 09:00–11:00</div></div></div>`)}
     ${C('esc2',`<div class="cb row"><div class="ib" style="background:#F7E8E3;color:#9A513E">${ic('bell')}</div>
       <div class="gr"><div class="t2">Automatic escalation</div><div class="sb">If the deadline passes, it moves up and you are told</div></div></div>`)}
     <div style="display:flex;flex-direction:column;gap:8px;margin-top:11px">
