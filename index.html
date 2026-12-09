@@ -765,7 +765,7 @@ body.navhide .top{transform:translateY(calc(-100% - 22px));opacity:0;pointer-eve
   <div class="wrap">
     <div class="lab rv">Ledar Investment &nbsp;·&nbsp; Technical proposal &amp; live prototype</div>
     <h1 class="rv">Every Ledar home, <em>one</em> application.</h1>
-    <p class="lede rv">Buyers browse six cities, walk the masterplan and the villa, shortlist, enquire, book a visit. Owners watch their home being built, take handover, raise a ticket. Payments, offers and contracts stay with your people.</p>
+    <p class="lede rv">Buyers browse the listings across six cities, read the plans, shortlist, enquire, book a visit. Owners watch their home being built, open their documents, take handover and raise a ticket with photographs. Payments, offers and contracts stay with your people.</p>
     <div class="herorow">
       <div class="hbtns rv">
         <button class="hb glb pri" data-jump="prototype"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> Open the live prototype</button>
@@ -783,7 +783,7 @@ body.navhide .top{transform:translateY(calc(-100% - 22px));opacity:0;pointer-eve
     <div class="sh rv">
       <div class="shtop"><span class="shn">01</span><span class="lab">What we propose</span><span class="shrule"></span></div>
       <h2>A native app that runs on the platform you are <em>already</em> building.</h2>
-      <p>Masterplans, 140 aerial points, 13 interior tours, the unit inventory and the CRM link are already in production. The app rebuilds none of it &mdash; it is a second front door onto the same engine. Faster to build, and in step with the website from day one.</p>
+      <p>The unit inventory, the project records, the floor plans and the two-way CRM link are already in production for the sales platform. The app rebuilds none of it &mdash; it is a second front door onto the same engine. Faster to build, and in step with the website from day one.</p>
     </div>
     <div class="g3 rv" id="ocards"></div>
     <div class="g2 rv" style="margin-top:11px" id="ocards2"></div>
@@ -806,7 +806,7 @@ body.navhide .top{transform:translateY(calc(-100% - 22px));opacity:0;pointer-eve
     <div class="sh rv">
       <div class="shtop"><span class="shn">03</span><span class="lab">Live &amp; interactive</span><span class="shrule"></span></div>
       <h2>Tap through it. This is the app, not a picture of it.</h2>
-      <p>Twenty-four working screens, built on Ledar's real communities and renders. Swipe, open the sheets, feel the haptics. Turn <b>Hints</b> on and every element explains itself. Figures are sample data.</p>
+      <p>Twenty-two working screens, built on Ledar's real communities and renders. Swipe, open the sheets, feel the haptics. Turn <b>Hints</b> on and every element explains itself. Figures are sample data.</p>
       <div class="hbanner" style="margin-top:22px">Hints are on. Numbered markers appear over the screen and across this page &mdash; tap any one to see what it does and what we develop behind it.</div>
     </div>
   </div>
@@ -867,7 +867,7 @@ body.navhide .top{transform:translateY(calc(-100% - 22px));opacity:0;pointer-eve
   <div class="wrap">
     <div class="sh rv">
       <div class="shtop"><span class="shn">04</span><span class="lab">What it does</span><span class="shrule"></span></div>
-      <h2>Seven modules. Thirty-six features. Every one tied to a screen.</h2>
+      <h2>Seven modules. Thirty-four features. Every one tied to a screen.</h2>
       <p>Tap a module for its features, then a feature for the screen that delivers it.</p>
     </div>
     <div class="mods rv" id="mods"></div>
@@ -1197,11 +1197,11 @@ S.search = {
   stage:'discover', name:'Search & filters', tab:'search',
   lede:'The search a serious buyer uses. Type, area, orientation, street width, price, handover — the same attributes your sales sheets carry.',
   does:['Filters down to the units that match their brief','Sorts by price, area or handover','Saves the search and gets told when something matches'],
-  build:['Faceted search over the live unit inventory','Filters on type, built area, land area, bedrooms, facing, street width, price and handover','Orientation and street width derived from the approved masterplan, not typed by hand','Saved searches with push alerts on new matches and price changes','Results in list or map form'],
+  build:['Faceted search over the live unit inventory','Filters on type, built area, land area, bedrooms, facing, street width, price and handover','Orientation and street width taken from Ledar’s approved layout data, not typed by hand','Saved searches with push alerts on new matches and price changes','Results in list or map form'],
   data:['Inventory service','Masterplan geometry','Pricing service','Notification service'],
   hints:[
     {k:'facets', t:'The filters that close sales', d:'Facing and street width are the two questions a Saudi villa buyer asks before price. They are first-class filters here, not buried in a spec sheet.'},
-    {k:'derived', t:'Derived from the masterplan', d:'Facing, street width and corner status are computed from the approved AutoCAD masterplan geometry — the same method we use on Ledar’s sales platform. No one types them in.'},
+    {k:'derived', t:'Attributes come from your data', d:'Facing, street width and corner status come from Ledar’s approved layout data, loaded once per project. No one types them into a listing.'},
     {k:'results', t:'Live result count', d:'The count updates as filters move, so a buyer learns which of their requirements is the expensive one.'},
     {k:'saved', t:'Save the search, not just the unit', d:'A buyer with no match today is a buyer you notify the day a match appears. This is how an app earns its place on a phone.'}
   ],
@@ -1216,7 +1216,7 @@ S.search = {
         ${kv('Facing','North · North-east')}${kv('Street width','20 m +')}${kv('Price','up to SAR 2,500,000')}${kv('Handover','2027')}
       </div></div>
     </div>
-    <div class="ha" data-k="derived"><div class="note">Facing, street width and corner status are derived from the approved masterplan.</div></div>
+    <div class="ha" data-k="derived"><div class="note">Facing, street width and corner status come from Ledar’s approved layout data.</div></div>
     <div class="ha" data-k="results">${sec('11 units match','Sort: price')}</div>
     ${[['A-14','Tuwaiq','Dar Al Ruba',2150000,'North','20 m','ext_ruba_a'],
        ['A-21','Tuwaiq','Dar Al Ruba',2290000,'North-east','25 m','ext_ruba_b'],
@@ -1234,14 +1234,14 @@ S.search = {
 
 S.project = {
   stage:'explore', name:'Project page', tab:'home',
-  lede:'The community page. Everything Ledar is producing for the sales platform — masterplan, aerial tour, models, interior tours — reached from one place.',
-  does:['Reads the community story and key facts','Opens the masterplan, the aerial tour or a model','Sees availability at a glance','Books a visit or registers interest'],
-  build:['Project page per community, generated from one project record','Gallery of approved renders with captions and ordering Ledar controls','Availability summary rolled up from unit status','Entry points into masterplan, aerial 360 tour, model line-up and unit search','Location block with directions and nearby amenities'],
+  lede:'The community page. The story, the key facts, the unit types and what is available — reached from one place.',
+  does:['Reads the community story and key facts','Browses the unit types available there','Sees availability at a glance','Books a visit or registers interest'],
+  build:['Project page per community, generated from one project record','Gallery of approved renders with captions and ordering Ledar controls','Availability summary rolled up from unit status','Entry points into the unit type line-up and the unit listings','Location block with directions and nearby amenities'],
   data:['Project registry','Media library','Inventory service','Maps'],
   hints:[
     {k:'phero', t:'Ledar’s own renders', d:'The gallery is fed from the approved render library we are already producing. Marketing reorder, caption and retire images without an app release.'},
     {k:'pfacts', t:'Key facts, one row', d:'Units, models, handover and starting price. These four answer the first message your sales team receives about any project.'},
-    {k:'pnav', t:'Four doors into the experience', d:'Masterplan, aerial tour, models and units. The same four assets we are building for the sales platform, reused here at no extra production cost.'},
+    {k:'pnav', t:'Two doors into the community', d:'Unit types and available units. Both read from the same inventory record that drives Ledar’s sales platform — no second listing to maintain.'},
     {k:'pavail', t:'Availability rolled up live', d:'Available, reserved and sold counts are a roll-up of unit status in the CRM. The number on this page and the number on your sales desk are the same number.'},
     {k:'pcta', t:'Two actions, always visible', d:'Book a visit and register interest sit above the fold on every project page. Every tap creates a CRM lead with the project already attached.'}
   ],
@@ -1261,10 +1261,8 @@ S.project = {
       <div class="note">61% of Dar Al Ruba is committed.</div></div>`)}
     ${sec('Explore the community')}
     <div class="ha" data-k="pnav">
-      ${[['Interactive masterplan','Pick your plot on the approved layout','masterplan','cube'],
-         ['Aerial 360° tour','30 points above the community','aerial','play'],
-         ['The models','3 villa models, inside and out','models','door'],
-         ['All units','18 available right now','search','search']].map(r=>
+      ${[['The unit types','3 villa types, plans and specifications','models','door'],
+         ['All available units','18 available right now','search','search']].map(r=>
         `<div class="card tap" style="margin-top:8px" data-go="${r[2]}"><div class="cb row">
           <div class="ib">${ic(r[3])}</div><div class="gr"><div class="t2">${r[0]}</div><div class="sb">${r[1]}</div></div>
           <span style="color:#A98B74">${ic('chev',14)}</span></div></div>`).join('')}
@@ -1278,98 +1276,11 @@ S.project = {
   </div>`;}
 };
 
-/* ── masterplan svg */
-function plotSVG(){
-  const rows=[[6,'a'],[6,'b'],[5,'c'],[6,'d']]; let out=''; let i=0;
-  const st=['ok','ok','sold','res','ok','sold','ok','ok','res','sold','ok','ok','sold','ok','res','ok','sold','ok','ok','sold','res','ok','ok'];
-  const col={ok:'#5B7C5E',res:'#C8A678',sold:'#C2B3A4'};
-  rows.forEach((r,ri)=>{
-    const n=r[0], w=(228-(n-1)*5)/n;
-    for(let c=0;c<n;c++,i++){
-      const s=st[i%st.length];
-      out+=`<rect x="${12+c*(w+5)}" y="${16+ri*46}" width="${w}" height="38" rx="3" fill="${col[s]}" opacity="${s==='sold'?.55:.9}"/>`;
-      out+=`<text x="${12+c*(w+5)+w/2}" y="${16+ri*46+22}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8" fill="${s==='sold'?'#6B5A4C':'#fff'}">${r[1].toUpperCase()}-${String(c+1).padStart(2,'0')}</text>`;
-    }
-  });
-  // roads
-  for(let ri=0;ri<3;ri++) out+=`<rect x="8" y="${58+ri*46}" width="236" height="8" fill="#EFE6DA"/>`;
-  return `<svg viewBox="0 0 252 212" style="width:100%;display:block;background:#FBF7F1;border-radius:12px">
-    <rect x="4" y="4" width="244" height="204" rx="8" fill="none" stroke="#E8DCCD"/>${out}
-    <text x="126" y="206" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="7" fill="#A98B74">DAR AL RUBA · APPROVED LAYOUT · SAMPLE</text></svg>`;
-}
-
-S.masterplan = {
-  stage:'explore', name:'Interactive masterplan', tab:'home',
-  lede:'The approved AutoCAD layout turned into something a buyer can tap. Every plot carries its own record, its own status and its own price.',
-  does:['Finds the plot they want on the real layout','Reads plot number, area, facing and street width','Filters the plan down to what is available','Opens the unit straight from the plot'],
-  build:['Vector masterplan generated from Ledar’s approved AutoCAD layout, not traced by hand','Every plot a tappable object bound to its unit record','Live status colouring: available, reserved, sold','Plot attributes — type, block, facing, bearing, frontage, corner, area — derived from the drawing geometry','Pinch, pan and plot search; phase and model overlays'],
-  data:['AutoCAD masterplan','Inventory service','Pricing service'],
-  hints:[
-    {k:'svg', t:'Built from the drawing, not drawn by eye', d:'We convert Ledar’s approved AutoCAD masterplan into vector geometry, so plot shapes, areas and bearings are the drawing’s own — and the plan updates when the drawing does.'},
-    {k:'statuses', t:'Three states, one source', d:'Green available, gold reserved, grey sold. The colour is the CRM’s status, read live. There is no second inventory list to keep in step.'},
-    {k:'tapplot', t:'Each plot is a record', d:'Tapping a plot opens its unit page with number, area, dimensions, facing, street width and price — the full plot record we are already producing for the sales platform.'},
-    {k:'mpfilter', t:'Filter the plan itself', d:'Dim everything that is not available, or not a Tuwaiq, or not north-facing. Buyers find their plot in seconds instead of scrolling a list.'}
-  ],
-  html(){ return `
-  ${bar('Masterplan',{back:'project',actions:[{i:'filter',sheet:'filters'}]})}
-  <div class="pad">
-    <div class="ha" data-k="mpfilter"><div class="fin"><button class="on">Available only</button><button>All plots</button><button>Tuwaiq</button><button>North facing</button></div></div>
-    <div class="ha" data-k="svg" style="margin-top:11px">${plotSVG()}</div>
-    <div class="ha" data-k="statuses" style="margin-top:10px"><div class="row" style="gap:12px;font-size:11px;color:var(--a-mut)">
-      <span class="row" style="gap:5px"><i style="width:10px;height:10px;border-radius:3px;background:#5B7C5E;display:block"></i>Available 18</span>
-      <span class="row" style="gap:5px"><i style="width:10px;height:10px;border-radius:3px;background:#C8A678;display:block"></i>Reserved 7</span>
-      <span class="row" style="gap:5px"><i style="width:10px;height:10px;border-radius:3px;background:#C2B3A4;display:block"></i>Sold 21</span>
-    </div></div>
-    ${sec('Selected plot')}
-    ${C('tapplot',`<div class="cb" data-go="unit"><div class="row"><div class="gr"><div class="t2">Plot A-14 · Tuwaiq model</div>
-      <div class="sb">Corner plot · north facing</div></div><span class="pill p-ok">Available</span></div>
-      <div class="hr"></div>${kv('Land area','412 m²')}${kv('Built area','368 m²')}${kv('Frontage','18.5 m')}${kv('Street width','20 m')}${kv('Price','SAR 2,150,000')}
-      <div style="margin-top:10px"><div class="btn">Open the unit</div></div></div>`,'tap')}
-    <div style="height:16px"></div>
-  </div>`;}
-};
-
-S.aerial = {
-  stage:'explore', name:'Aerial 360° tour', tab:'home',
-  lede:'The 140 aerial points YOVI is producing across the six communities, flying in the app exactly as they fly on the web platform.',
-  does:['Flies over the community from point to point','Taps a villa from the air to open it','Switches between day and evening where produced'],
-  build:['360° aerial panorama viewer tuned for mobile GPU and gyroscope','Hotspot network: 30 points at Dar Al Ruba, 140 across the portfolio','Villa hotspots that open the unit record from the air','Progressive tile loading so a point opens in under two seconds on 4G','Offline caching of the current community’s tour'],
-  data:['Render library','Tour network','Inventory service'],
-  hints:[
-    {k:'pano', t:'The same panoramas, on a phone', d:'No new production. The 360° aerial renders being delivered for the sales platform are packaged for mobile, with tiling and compression tuned so they open fast on a phone.'},
-    {k:'hot', t:'Hotspots fly you through', d:'Each point links to its neighbours. Thirty points at Dar Al Ruba; 140 across the six communities.'},
-    {k:'tapvilla', t:'Tap a villa from the air', d:'Villa markers float over the panorama. Tap one and its unit record opens — the shortest path there is between seeing a home and enquiring about it.'},
-    {k:'gyro', t:'Move the phone, move the view', d:'Gyroscope control, pinch zoom and a mini-map. This is where a mobile app genuinely beats a browser.'}
-  ],
-  html(){ return `
-  ${bar('Aerial tour',{back:'project',actions:[{i:'share',sheet:'share'}]})}
-  ${C('pano',`<div class="ovl"><img class="imgs" style="height:210px" src="${A.ext_ruba_b}" alt="">
-     <span class="tag">POINT 7 OF 30</span><span class="tag r">360°</span>
-     <div style="position:absolute;inset:0;display:grid;place-items:center;pointer-events:none">
-       <div style="width:46px;height:46px;border-radius:50%;background:rgba(26,18,13,.5);backdrop-filter:blur(6px);display:grid;place-items:center;color:#F2E6D8">${ic('play',20)}</div></div>
-     <div class="ha" data-k="tapvilla" style="position:absolute;left:30%;top:52%">
-       <span style="display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(250,246,241,.92);color:var(--a-brand);font-size:10px;font-family:var(--m)">A14</span></div>
-     </div>`)}
-  <div class="pad">
-    <div class="ha" data-k="gyro" style="margin-top:11px"><div class="row wr" style="gap:7px"><span class="pill p-n">Gyroscope</span><span class="pill p-n">Pinch zoom</span><span class="pill p-n">Mini-map</span><span class="pill p-n">Day / evening</span></div></div>
-    ${sec('Points in this tour','30')}
-    <div class="ha" data-k="hot"><div class="fin">
-      <button>Entrance</button><button class="on">Main spine</button><button>Park</button><button>Mosque</button><button>Block A</button><button>Block B</button></div></div>
-    <div class="card" style="margin-top:9px"><div class="cb row">
-      <img src="${A.ext_ruba_a}" style="width:60px;height:46px;object-fit:cover;border-radius:9px">
-      <div class="gr"><div class="t2">Villa A-14 from the air</div><div class="sb">Tap the marker to open this unit</div></div>
-      <span style="color:#A98B74">${ic('chev',14)}</span></div></div>
-    ${sec('Tour points by community')}
-    <div class="card"><div class="cb">${PROJECTS.filter(p=>p.pts).map(p=>kv(p.n,`${p.pts} points`)).join('')}</div></div>
-    <div style="height:16px"></div>
-  </div>`;}
-};
-
 S.models = {
   stage:'explore', name:'The models', tab:'home',
   lede:'The villa models, each with its own plans, its own interior tour and the plots it is available on.',
   does:['Compares the models before caring about a specific plot','Walks a model’s interior','Sees which plots carry that model'],
-  build:['Model library: 13 villa models across the five built communities','Per model: areas, room schedule, floor plans, renders and interior 360° tour','Link from model to every available plot carrying it','Room schedule rendered bilingually from one source'],
+  build:['Unit type library: 13 villa types across the five built communities','Per type: areas, room schedule, zoomable floor plans and the render gallery','Link from a type to every available unit carrying it','Room schedule rendered bilingually from one source'],
   data:['Model library','Floor plans','Tour network','Inventory service'],
   hints:[
     {k:'mlist', t:'Thirteen models, one library', d:'Dar Al Ruba 3, Dar Makkah 2, Dar Al Mukaimen 2, Dar Al Worood 3, Dar Al Qadisiyah 3. Each model is authored once and appears wherever it is built.'},
@@ -1384,14 +1295,14 @@ S.models = {
     <div class="ha" data-k="mcard">
       <div class="card tap" data-go="unit"><div class="ovl"><img class="img" src="${A.int_tuwaiq}" alt=""><span class="tag">TUWAIQ</span></div>
         <div class="cb"><div class="t2">Tuwaiq model</div><div class="sb">368 m² built · 4 bedrooms · 2 floors + roof</div>
-        <div class="hr"></div><div class="row wr" style="gap:7px"><span class="pill p-ok">9 plots available</span><span class="pill p-n">360° tour</span></div></div></div>
+        <div class="hr"></div><div class="row wr" style="gap:7px"><span class="pill p-ok">9 units available</span><span class="pill p-n">Floor plans</span></div></div></div>
       <div class="card tap" style="margin-top:9px" data-go="unit"><div class="ovl"><img class="img" src="${A.int_rabiya}" alt=""><span class="tag">AL RABIYA</span></div>
         <div class="cb"><div class="t2">Al Rabiya model</div><div class="sb">412 m² built · 5 bedrooms · 2 floors + annex</div>
-        <div class="hr"></div><div class="row wr" style="gap:7px"><span class="pill p-ok">6 plots available</span><span class="pill p-n">360° tour</span></div></div></div>
+        <div class="hr"></div><div class="row wr" style="gap:7px"><span class="pill p-ok">6 units available</span><span class="pill p-n">Floor plans</span></div></div></div>
     </div>
     ${sec('Room schedule · Tuwaiq')}
     ${C('mrooms',`<div class="cb">${kv('Majlis · مجلس','34.2 m²')}${kv('Dining · طعام','22.6 m²')}${kv('Family living · صالة','31.0 m²')}${kv('Master bedroom','28.4 m²')}${kv('Bedrooms 2–4','18.2 – 21.5 m²')}${kv('Roof annex','26.0 m²')}</div>`)}
-    ${C('mplots',`<div class="cb row" data-go="masterplan"><div class="gr"><div class="t2">See the 9 plots with this model</div><div class="sb">Highlighted on the masterplan</div></div><span style="color:#A98B74">${ic('chev',14)}</span></div>`,'tap')}
+    ${C('mplots',`<div class="cb row" data-go="search"><div class="gr"><div class="t2">See the 9 units of this type</div><div class="sb">Filtered in the listings</div></div><span style="color:#A98B74">${ic('chev',14)}</span></div>`,'tap')}
     <div style="height:16px"></div>
   </div>`;}
 };
@@ -1399,19 +1310,19 @@ S.models = {
 S.unit = {
   stage:'explore', name:'Unit page', tab:'home',
   lede:'The unit record. Everything a buyer needs to decide, and everything your sales team would otherwise read out over the phone.',
-  does:['Reads the complete plot and villa record','Walks the interior in 360° and reads the floor plans','Saves, compares, or registers interest','Asks the sales team about terms'],
-  build:['Unit page driven by one inventory record — one source for app, web and sales desk','Plot record: number, block, type, area, dimensions, frontage, facing, bearing, corner, street width','Floor plans as zoomable vectors with a bilingual room schedule','Interior 360° tour and render gallery per model','Save, compare, share and enquire — each writing to the CRM'],
+  does:['Reads the complete unit record','Reads the floor plans and the room schedule','Saves, compares, or registers interest','Asks the sales team about terms'],
+  build:['Unit page driven by one inventory record — one source for app, web and sales desk','Plot record: number, block, type, area, dimensions, frontage, facing, bearing, corner, street width','Floor plans as zoomable vectors with a bilingual room schedule','Render gallery per unit type','Save, compare, share and enquire — each writing to the CRM'],
   data:['Inventory service','Masterplan geometry','Tour network','Price list','CRM'],
   hints:[
     {k:'uhero', t:'Renders tied to the model', d:'The gallery is the model’s approved render set, so a unit never shows the wrong villa — a common and expensive failure in property apps.'},
     {k:'urec', t:'The full plot record', d:'Number, block, type, area, dimensions, frontage, facing, bearing, corner status and street width. This is the record we derive for the sales platform; the app shows the same fields.'},
     {k:'uprice', t:'Price, and where terms are agreed', d:'The list price is shown. Payment terms, offers and contracts are handled by Ledar\u2019s sales team \u2014 the app never quotes a plan or processes money.'},
     {k:'uplans', t:'Floor plans you can zoom', d:'Vector plans, not screenshots. They stay sharp at any zoom and carry the bilingual room schedule.'},
-    {k:'utour', t:'Walk it before visiting', d:'The interior 360° tour for this model — about 24 hotspots per villa — opens directly from the unit.'},
+    {k:'utour', t:'Plans you can actually read', d:'Zoomable vector floor plans with a bilingual room schedule, drawn from the same drawings Ledar issues. Buyers read them on a phone instead of asking for a PDF.'},
     {k:'uact', t:'Four actions, one CRM', d:'Save, compare, share and enquire. Every one of them is an event on the buyer’s CRM record, so your team sees the interest build before the enquiry arrives.'}
   ],
   html(){ return `
-  ${bar('Villa A-14',{back:'masterplan',actions:[{i:'share',sheet:'share'},{i:'heart',toast:'Villa A-14 saved to your shortlist'}]})}
+  ${bar('Villa A-14',{back:'search',actions:[{i:'share',sheet:'share'},{i:'heart',toast:'Villa A-14 saved to your shortlist'}]})}
   ${C('uhero',`<div class="ovl"><img class="imgs" style="height:176px" src="${A.ext_ruba_a}" alt="">
     <span class="tag">TUWAIQ MODEL</span><span class="tag r">1 / 18</span></div>`)}
   <div class="pad">
@@ -1424,8 +1335,8 @@ S.unit = {
     ${sec('Plot record')}
     ${C('urec',`<div class="cb">${kv('Plot number','A-14')}${kv('Block','A')}${kv('Model','Tuwaiq')}${kv('Land area','412 m²')}${kv('Built area','368 m²')}${kv('Dimensions','18.5 × 22.3 m')}${kv('Facing','North')}${kv('Bearing','352°')}${kv('Corner','Yes — two frontages')}${kv('Street width','20 m / 15 m')}${kv('Handover','Q4 2027')}</div>`)}
     ${sec('Walk the villa')}
-    ${C('utour',`<div class="cb row" data-go="tour"><img src="${A.int_tuwaiq}" style="width:62px;height:50px;object-fit:cover;border-radius:10px">
-      <div class="gr"><div class="t2">Interior 360° tour</div><div class="sb">24 hotspots · ground, first and roof</div></div>
+    ${C('utour',`<div class="cb row" data-go="models"><img src="${A.int_tuwaiq}" style="width:62px;height:50px;object-fit:cover;border-radius:10px">
+      <div class="gr"><div class="t2">Floor plans &amp; room schedule</div><div class="sb">Ground, first and roof · bilingual</div></div>
       <span style="color:#A98B74">${ic('chev',14)}</span></div>`,'tap')}
     ${C('uplans',`<div class="cb row"><img src="${A.plan_worood}" style="width:62px;height:50px;object-fit:contain;background:#FBF7F1;border-radius:10px">
       <div class="gr"><div class="t2">Floor plans</div><div class="sb">Ground, first, roof · bilingual room schedule</div></div>
@@ -1437,39 +1348,6 @@ S.unit = {
   </div>`;}
 };
 
-S.tour = {
-  stage:'explore', name:'Interior 360° tour', tab:'home',
-  lede:'The interior tours YOVI is producing — roughly 24 hotspots a villa, thirteen villas — running natively on the phone.',
-  does:['Walks the villa room by room','Jumps straight to a room from the list','Switches floors, and switches finish where produced'],
-  build:['360° interior viewer with hotspot navigation and room index','13 villa tours across the five built communities','Floor switcher and room jump list, bilingual','Optional interior style switcher where Ledar commissions alternate finishes','Information hotspots for finishes, ceiling heights and fittings'],
-  data:['Tour network','Render library','Model library'],
-  hints:[
-    {k:'tv', t:'Produced once, used everywhere', d:'The same interior tour serves the website, the sales office touchscreen and this app. One production, three channels.'},
-    {k:'trooms', t:'Jump to any room', d:'Buyers do not walk a tour in order. They go to the majlis, the kitchen and the master bedroom. The room index takes them there in one tap.'},
-    {k:'tstyle', t:'Finish switcher', d:'Where Ledar commissions alternate interior styles, the buyer switches finish inside the same tour. It is an add-on to the production, not to the app build.'},
-    {k:'tinfo', t:'Information hotspots', d:'Tap a surface to read the finish, the ceiling height or the fitting. Answers the specification questions buyers ask on site visits.'}
-  ],
-  html(){ return `
-  ${bar('Tuwaiq · interior',{back:'unit',actions:[{i:'share',sheet:'share'}]})}
-  ${C('tv',`<div class="ovl"><img class="imgs" style="height:206px" src="${A.int_rabiya}" alt="">
-     <span class="tag">MAJLIS · GROUND</span><span class="tag r">7 / 24</span>
-     <div class="ha" data-k="tinfo" style="position:absolute;left:62%;top:40%">
-      <span style="display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(250,246,241,.9);color:var(--a-brand);font-size:11px">i</span></div></div>`)}
-  <div class="pad">
-    <div class="ha" data-k="tstyle" style="margin-top:11px"><div class="fin"><button class="on">Warm oak</button><button>Stone grey</button><button>Classic</button></div>
-      <div class="note">Finish options appear where Ledar commissions them.</div></div>
-    ${sec('Rooms','Ground floor')}
-    <div class="ha" data-k="trooms">
-      <div class="gal">
-        <img src="${A.int_rabiya}" alt=""><img src="${A.int_rabiya2}" alt=""><img src="${A.int_mecca}" alt=""><img src="${A.int_muk}" alt="">
-      </div>
-      <div class="card" style="margin-top:9px"><div class="cb">
-        ${kv('Majlis','4 points')}${kv('Dining','2 points')}${kv('Family living','3 points')}${kv('Kitchen','2 points')}${kv('Master suite','4 points')}${kv('Roof annex','2 points')}</div></div>
-    </div>
-    <div class="btnrow" style="grid-template-columns:repeat(3,1fr);margin-top:10px"><div class="btn gh">Ground</div><div class="btn gh">First</div><div class="btn gh">Roof</div></div>
-    <div style="height:16px"></div>
-  </div>`;}
-};
 
 S.compare = {
   stage:'decide', name:'Compare units', tab:'search',
@@ -1480,7 +1358,7 @@ S.compare = {
   hints:[
     {k:'cols', t:'Three columns, one decision', d:'More than three and buyers stop deciding. The limit is deliberate.'},
     {k:'diff', t:'Differences only', d:'One toggle hides every row where the units match, leaving the four or five lines that actually decide the purchase.'},
-    {k:'cadd', t:'Add from anywhere', d:'From saved units, from a search result, from the masterplan, or by typing a plot number your sales advisor gave over the phone.'},
+    {k:'cadd', t:'Add from anywhere', d:'From saved units, from a search result, or by typing a unit number your sales advisor gave over the phone.'},
     {k:'cshare', t:'Shared with the family', d:'Villa purchases are family decisions. A shareable comparison means the person who was not in the sales office still sees the same three options.'}
   ],
   html(){ return `
@@ -1713,6 +1591,42 @@ S.progress = {
   </div>`;}
 };
 
+S.documents = {
+  stage:'own', name:'Documents', tab:'acct',
+  lede:'Every document the purchase produces, filed automatically and available for ever, from the phone. Read-only — the app displays what Ledar’s systems issue, and never creates it.',
+  does:['Finds the contract, a receipt or the handover report in seconds','Reads the drawings and the warranty terms for their own home','Shares a document with their bank or their lawyer','Keeps everything after handover, not just during the sale'],
+  build:['Automatic filing — documents arrive from Ledar’s systems, nothing is uploaded by hand','Contract and annexes, receipts, warranties, drawings and the handover report','Read-only by design: no editing, no signing, no document is created in the app','Secure share links with expiry for banks and advisors','Search across documents, bilingual','Permanent retention under Ledar’s retention policy'],
+  data:['Document service','Contract archive','Project delivery','Identity'],
+  hints:[
+    {k:'auto', t:'Filed, not uploaded', d:'Each document appears here the moment Ledar’s own system issues it. The owner never has to keep a copy, and your team never has to resend one.'},
+    {k:'types', t:'The whole paper trail', d:'Contract and annexes, receipts, warranties, drawings and the handover report. One place, for the life of the property.'},
+    {k:'ro', t:'Read-only, deliberately', d:'The app shows documents. It does not generate them, sign them or alter them — that stays with Ledar’s legal and finance teams, exactly as the boundary in this proposal sets out.'},
+    {k:'share2', t:'Sharing with a bank', d:'A time-limited link instead of a forwarded PDF. The owner stays in control and Ledar keeps a record of what was shared with whom.'},
+    {k:'ret', t:'Kept after handover', d:'Most developer apps stop at handover. Keeping the wallet alive afterwards is a large part of why an owner keeps the app — and why they come back for a second purchase.'}
+  ],
+  html(){ return `
+  ${bar('Documents',{back:false,actions:[{i:'search'}]})}
+  <div class="pad">
+    <div class="ha" data-k="types"><div class="fin"><button class="on">All 14</button><button>Contract</button><button>Receipts</button><button>Drawings</button><button>Warranty</button></div></div>
+    <div class="ha" data-k="auto" style="margin-top:11px">
+      ${[['Purchase contract LD-C-0441','Issued by Ledar · PDF · 2.4 MB'],
+         ['Receipt · reservation','Issued by Ledar finance'],
+         ['Specification annex','Annex B · 14 pages'],
+         ['Drawings · Tuwaiq','Ground, first, roof · as built'],
+         ['Warranty · structural','Valid to Dec 2037']].map(d=>
+      `<div class="card tap" style="margin-top:8px"><div class="cb row"><div class="ib">${ic('file')}</div>
+        <div class="gr"><div class="t2">${d[0]}</div><div class="sb">${d[1]}</div></div>
+        <button class="ib" data-sheet="share">${ic('share')}</button></div></div>`).join('')}
+    </div>
+    ${C('ro',`<div class="cb row"><div class="ib" style="background:#EAF1E1;color:#5E7A3C">${ic('lock')}</div>
+      <div class="gr"><div class="t2">Read-only</div><div class="sb">Documents are issued by Ledar and displayed here. Nothing is created, signed or changed in the app.</div></div></div>`)}
+    ${C('share2',`<div class="cb"><div class="t2">Share with your bank</div><div class="sb">A link that expires in 7 days, logged against your record — safer than emailing the file.</div></div>`)}
+    ${C('ret',`<div class="cb row"><div class="ib">${ic('check')}</div>
+      <div class="gr"><div class="t2">Kept after handover</div><div class="sb">Warranties, drawings and the handover report stay here for as long as you own the home.</div></div></div>`)}
+    <div style="height:16px"></div>
+  </div>`;}
+};
+
 S.notify = {
   stage:'own', name:'Notifications', tab:'acct',
   lede:'The reason an app earns its place on a phone: it tells the buyer things they want to know, and nothing else.',
@@ -1936,34 +1850,34 @@ S.profile = {
   </div>`;}
 };
 
-const ORDER = ['splash','home','map','city','search','project','masterplan','aerial','models','unit','tour',
-  'compare','copilot','favourites','enquiry','requests','visit','progress','notify','handover','loyalty',
-  'services','tickets','profile'];
+const ORDER = ['splash','home','map','city','search','project','models','unit',
+  'compare','copilot','favourites','enquiry','requests','visit','progress','documents',
+  'notify','handover','loyalty','services','tickets','profile'];
 
 const STAGES = [
   {id:'discover', n:'Discover',  d:'Find Ledar, find a community'},
-  {id:'explore',  n:'Explore',   d:'Walk the masterplan and the villa'},
+  {id:'explore',  n:'Explore',   d:'Browse the unit types and the plans'},
   {id:'decide',   n:'Decide',    d:'Compare, ask, shortlist, enquire'},
   {id:'transact', n:'Connect',   d:'Enquire, visit, talk to an advisor'},
-  {id:'own',      n:'Own',       d:'Progress, handover, loyalty'},
-  {id:'live',     n:'Live',      d:'Services, tickets, account'}
+  {id:'own',      n:'Own',       d:'Progress, documents, handover'},
+  {id:'live',     n:'Live',      d:'Services, tickets, loyalty, account'}
 ];
 
 /* ───────────────────────── proposal data */
 const HSTATS = [
-  ['24','Screens designed and built'],
+  ['22','Screens designed and built'],
   ['7','Functional modules'],
-  ['36','Features specified'],
-  ['90','Working days to launch']
+  ['34','Features specified'],
+  ['89','Working days to launch']
 ];
 
 const OCARDS = [
   {i:'cube', t:'It runs on what you are already building',
-   p:'The same services already built for the sales platform. Nothing is produced twice, and the two channels cannot disagree.',
+   p:'The unit inventory, the project records, the plans and the two-way CRM link are already in production for the sales platform. The app consumes the same services.',
    h:'This is the commercial heart of the proposal: a mobile app normally carries the cost of building its own content pipeline and its own inventory service. Ledar has already paid for both.'},
   {i:'door', t:'One codebase, iOS and Android',
-   p:'One cross-platform build, both stores. Native where it matters: gyroscope tours, biometrics, push, offline reading on site.',
-   h:'React Native with native modules for the 360° viewers. It halves the build and, more importantly, halves every change you ask for afterwards.'},
+   p:'One cross-platform build, both stores. Native where it matters: biometrics, push notifications and offline reading of plans on site.',
+   h:'React Native with native modules where they earn their place. It halves the build and, more importantly, halves every change you ask for afterwards.'},
   {i:'lock', t:'No money, no contracts, no paperwork',
    p:'The app sells and serves. No payments, offers, contracts or documents — all of that stays with Ledar’s own teams. The app hands the buyer to a named person, then reports status back.',
    h:'This is a deliberate scope boundary, set by Ledar. It removes the payment gateway, SADAD, e-signature, ZATCA and the contract engine from the build — which is why this proposal is 24 screens and 90 days rather than 30 and 110.'}
@@ -1971,7 +1885,7 @@ const OCARDS = [
 
 const OCARDS2 = [
   {t:'Where an app genuinely beats a website',
-   items:['Gyroscope-driven 360° tours that respond to the phone itself','Push notifications for construction progress, visits and matched units','Offline reading of tours and plans on site, with no signal','Biometric unlock for a private account','Progress and service history living in the owner’s pocket for years'],
+   items:['Push notifications for construction progress, visits and matched units','Offline reading of plans and documents on site, with no signal','Biometric unlock for a private account','The contract, warranties and drawings in the owner’s pocket for years','A maintenance ticket raised with photos, standing in the room'],
    h:'An app has to earn its icon. These five are the reasons a buyer keeps it after they have bought — and keeping it is what makes the second sale cheap.'},
   {t:'What it returns to Ledar',
    items:['Leads that arrive with the unit, the shortlist and the viewing history attached','Fewer repeated calls — plans, availability and progress are self-service','Referrals that can finally be attributed end to end','Snag and service data by model and contractor, across six communities','An owner base you can reach directly for the next release'],
@@ -1979,34 +1893,37 @@ const OCARDS2 = [
 ];
 
 const MODULES = [
-  {i:'search', n:'Marketplace & discovery', p:'Everything Ledar builds, findable in six cities.',
-   f:[['Home feed with live availability','home'],['Kingdom map with seven communities','map'],['City landing pages','city'],
-      ['Faceted unit search','search'],['Saved searches with alerts','favourites'],['Shortlist and recently viewed','favourites']]},
-  {i:'cube', n:'Project & unit experience', p:'The content being produced for the sales platform, on glass.',
-   f:[['Project pages per community','project'],['Interactive masterplan from AutoCAD','masterplan'],['Aerial 360° tours — 140 points','aerial'],
-      ['Model library — 13 villa models','models'],['Unit records with full plot data','unit'],['Zoomable floor plans','unit'],['Interior 360° tours','tour']]},
+  {i:'search', n:'Marketplace & listings', p:'Everything Ledar has for sale, findable in six cities.',
+   f:[['Home feed with live availability','home'],['Kingdom map, seven communities','map'],['City landing pages','city'],
+      ['Project page per community','project'],['Faceted unit search','search'],['Saved searches with alerts','favourites']]},
+  {i:'cube', n:'Unit types & records', p:'The listing itself \u2014 types, plans, specifications, availability.',
+   f:[['Unit type library \u2014 13 types','models'],['Zoomable floor plans, bilingual','models'],['Render gallery per type','unit'],
+      ['Unit records with full data','unit'],['Room and area schedules','unit']]},
   {i:'chat', n:'Decision tools', p:'What turns a browser into a buyer.',
-   f:[['Side-by-side unit comparison','compare'],['Ledar assistant, grounded on inventory','copilot'],['Shareable shortlists','favourites']]},
-  {i:'user', n:'Lead & sales handoff', p:'Every tap becomes a CRM record with an owner and a clock.',
-   f:[['Context-aware enquiry','enquiry'],['Request timeline with named advisor','requests'],['In-app messaging into the CRM','requests'],
+   f:[['Side-by-side unit comparison','compare'],['Ledar assistant, grounded on inventory','copilot'],['Shortlist and recently viewed','favourites']]},
+  {i:'user', n:'Lead capture & handoff', p:'Every expression of interest becomes a CRM record with an owner and a clock.',
+   f:[['Expression of interest, pre-filled','enquiry'],['Request timeline with named advisor','requests'],['In-app messaging into the CRM','requests'],
       ['Site visit booking on live calendars','visit'],['QR check-in and attendance','visit']]},
-  {i:'check', n:'Ownership progress', p:'Status, reported. No amounts, no schedules, no documents.',
-   f:[['Four-stage progress tracker','progress'],['Construction updates with dated site photos','progress'],['Stage-change notifications','notify'],
-      ['Handover inspection booking','handover'],['Snag capture with photo evidence','handover'],['Contractor routing and re-inspection','handover']]},
-  {i:'tool', n:'Service & support', p:'After handover the app changes job.',
-   f:[['Service catalogue and work orders','services'],['Warranty-aware routing','services'],['Vendor dispatch and ratings','services'],
-      ['Ticketing with published SLA','tickets'],['Automatic escalation','tickets']]},
+  {i:'check', n:'Ownership & documents', p:'Where the purchase stands, and every document it produced.',
+   f:[['Four-stage progress tracker','progress'],['Construction updates with dated photos','progress'],
+      ['Document vault \u2014 contract, receipts, warranties, drawings','documents'],['Secure expiring share links','documents'],
+      ['Handover inspection and snagging','handover']]},
+  {i:'tool', n:'Service & maintenance', p:'After handover the app changes job.',
+   f:[['Raise a ticket \u2014 plumbing, electrical, paint','tickets'],['Photo and video attachments','tickets'],
+      ['Scheduled maintenance booking','services'],['Routing and assignment to a Ledar employee','tickets'],
+      ['Requests: plans, warranty, complaint','services'],['Published SLA and automatic escalation','tickets']]},
   {i:'gift', n:'Engagement & growth', p:'Why the app stays on the phone after handover.',
-   f:[['Notification inbox and preferences','notify'],['Segmented campaigns Ledar controls','notify'],['Loyalty tiers and rewards','loyalty'],['Attributed referrals','loyalty']]}
+   f:[['Newsletters by project, building or owner','notify'],['Notification inbox and preferences','notify'],
+      ['Loyalty tiers and partner discounts','loyalty'],['Attributed referrals','loyalty']]}
 ];
 
 const LAYERS = [
   {n:'Mobile applications', t:'React Native · iOS · Android',
-   d:'One codebase producing two native applications, published under Ledar’s own Apple and Google developer accounts. Native modules where the experience demands them: the 360° viewers, the gyroscope, biometrics and push.',
+   d:'One codebase producing two native applications, published under Ledar’s own Apple and Google developer accounts. Native modules where the experience demands them: the plan viewer, biometrics, the camera for ticket evidence, and push.',
    g:['React Native','Swift / Kotlin modules','Biometric unlock','Push','Offline cache']},
-  {n:'Experience layer', t:'Viewers, masterplan engine, offline',
-   d:'The parts that make the app feel like Ledar rather than a form: the aerial and interior 360° viewers, the vector masterplan engine built from the approved AutoCAD geometry, the bilingual layout engine and the offline store that lets a buyer open a tour on site with no signal.',
-   g:['360° viewer','Vector masterplan','RTL / LTR engine','Offline store','Media pipeline']},
+  {n:'Experience layer', t:'Listings, plans, bilingual, offline',
+   d:'The listing and filtering engine, the zoomable vector floor-plan viewer, the bilingual layout engine and the offline store that lets a buyer open plans and documents on site with no signal.',
+   g:['Listing engine','Vector plan viewer','RTL / LTR engine','Offline store','Media pipeline']},
   {n:'API gateway', t:'One secured API for app and web',
    d:'A single gateway in front of the domain services, serving both the mobile app and the sales platform. Authentication, rate limiting, versioning and logging happen once, in one place.',
    g:['REST + GraphQL','OAuth 2.0','Rate limiting','API versioning']},
@@ -2016,9 +1933,9 @@ const LAYERS = [
   {n:'Integration layer', t:'CRM, delivery system, WhatsApp, FM',
    d:'Every external system behind one adapter layer, so a change of CRM or facility-management provider is a change in one place rather than a rebuild. The two-way CRM integration being delivered for the sales platform is reused here unchanged. No payment, e-signature or tax integration is in scope.',
    g:['CRM two-way','Project delivery','WhatsApp API','Facility management','SMS gateway']},
-  {n:'Content & media', t:'Renders, tours, progress photos, CDN',
-   d:'The render library, tour networks, floor plans and construction photography, delivered through a CDN with regional edges and tuned for mobile bandwidth. Marketing control ordering, captions and merchandising without an app release.',
-   g:['Media library','CDN','Image tiling','Progress photography']},
+  {n:'Content & media', t:'Renders, plans, documents, CDN',
+   d:'The render library, floor plans, construction photography and the owner document store, delivered through a CDN with regional edges and tuned for mobile bandwidth. Marketing control ordering, captions and merchandising without an app release.',
+   g:['Media library','CDN','Document store','Progress photography']},
   {n:'Data & analytics', t:'Events, funnels, dashboards',
    d:'Every meaningful action instrumented from day one: screens, tours, saves, searches, enquiries, visits. Funnel and cohort reporting so Ledar can see where buyers stop, and a feed into the CRM so sales see interest before the enquiry.',
    g:['Event pipeline','Funnels','Cohorts','CRM feed','Crash reporting']},
@@ -2030,6 +1947,7 @@ const LAYERS = [
 const INTEG = [
   ['CRM','Two-way: inventory, status, leads, activities'],
   ['Project delivery','Ownership stage and construction progress'],
+  ['Document service','Contracts, receipts, warranties and drawings, read-only'],
   ['SMS gateway','Phone sign-in one-time codes'],
   ['WhatsApp Business','Reminders and advisor messaging'],
   ['Facility management','Work orders and vendor dispatch'],
@@ -2046,13 +1964,13 @@ const GANTT = [
    out:['Ledar mobile design system — Arabic and English','All 24 screens designed to production standard','Interaction and motion specification','Accessibility review'],
    gate:'Design approved in one consolidated review round.'},
   {n:'Build · discover, explore, decide', d:'35 days', s:4, w:7, r:1,
-   out:['Marketplace, map, city and project pages','Masterplan engine and unit records','Aerial and interior 360° viewers','Search, compare and the assistant'],
+   out:['Marketplace, map, city and project pages','Unit type library and unit records','Zoomable floor plans and galleries','Search, compare and the assistant'],
    gate:'Release 1 feature-complete and demonstrable.'},
   {n:'Build · lead, enquiry, visit', d:'20 days', s:9, w:4, r:2,
    out:['Enquiry, request timeline and messaging','Visit booking and QR check-in','Advisor routing and SLA surfacing','Notification inbox and preferences'],
    gate:'CRM round-trip verified with Ledar’s sales team.'},
   {n:'Build · progress, handover, service', d:'20 days', s:11, w:4, r:2,
-   out:['Four-stage ownership tracker','Construction progress feed','Handover, snagging and contractor routing','Services, ticketing and loyalty'],
+   out:['Four-stage ownership tracker and progress feed','Document vault with expiring share links','Handover, snagging and contractor routing','Ticketing, scheduled maintenance, newsletters and loyalty'],
    gate:'Stage data verified against the delivery system.'},
   {n:'Integrations & data', d:'15 days', s:6, w:10, r:2,
    out:['CRM two-way integration','Project delivery and progress photography feed','WhatsApp and SMS gateway','Facility management and analytics'],
@@ -2064,10 +1982,10 @@ const GANTT = [
 
 const RELEASES = [
   {t:'Release 1 · everything that sells', w:'Weeks 1–13',
-   p:'Marketplace, map, project pages, masterplan, tours, unit records, search, compare, the assistant, enquiry, visit booking and the request timeline. Depends only on content and the CRM — both in hand.',
+   p:'Marketplace, map, project pages, the unit type library, floor plans, unit records, search, compare, the assistant, enquiry, visit booking and the request timeline. Depends only on content and the CRM — both in hand.',
    h:'Shipping this first means the app is selling within a quarter, while the ownership half is still being wired to the delivery system. It is the single most useful recommendation in this document.'},
   {t:'Release 2 · own, serve, keep', w:'Weeks 10–18',
-   p:'Ownership tracker, construction updates, stage notifications, handover and snagging, services, ticketing and loyalty. No payments, contracts or documents — by design.',
+   p:'Ownership tracker, construction updates, the document vault, handover and snagging, ticketing and scheduled maintenance, newsletters and loyalty. Documents are displayed, never created — by design.',
    h:'This half is gated by two things only Ledar can supply: the construction milestone definitions and the service catalogue. Separating it protects the launch date of the first half.'}
 ];
 
@@ -2075,8 +1993,8 @@ const INPUTS = [
   {n:'1', t:'Decisions · leadership', items:['Release split confirmed','Scope boundary confirmed in writing','Service catalogue and pricing','Loyalty and referral rules','Which three metrics the app is judged on'], gate:true},
   {n:'2', t:'Technology access', items:['CRM access and API credentials','Project delivery system endpoints','SMS and WhatsApp Business accounts','Facility management endpoints','Apple and Google developer accounts'], gate:true},
   {n:'3', t:'Marketing & sales', items:['App store brand assets','Project copy, Arabic and English','Render selection and captions','Campaign and deep-link plan','Advisor directory and routing rules']},
-  {n:'4', t:'Projects & engineering', items:['Approved AutoCAD masterplans','Floor plans per model','Saleable area schedules','Construction milestone definitions','Progress photography cadence per project']},
-  {n:'5', t:'Legal & compliance', items:['Privacy notice and consent text','PDPL processing register','Published price list and disclaimer wording','Warranty terms and durations','Hand-off wording where the app refers a buyer to a person']}
+  {n:'4', t:'Projects & engineering', items:['Floor plans and room schedules per unit type','Saleable area schedules','Approved layout data: facing, street width, corner','Construction milestone definitions','Progress photography cadence per project']},
+  {n:'5', t:'Legal & compliance', items:['Privacy notice and consent text','PDPL processing register','Published price list and disclaimer wording','Warranty terms and durations','Document set and retention policy for the owner vault']}
 ];
 
 const NEXT = [
@@ -2351,13 +2269,13 @@ const ICON_BY_PATH = {};
 Object.keys(ICON).forEach(k => { ICON_BY_PATH[ICON[k]] = k; });
 const IB_ROUTE = {
   bell:['go','notify'], map:['go','map'], share:['sheet','share'], search:['go','search'],
-  chat:['go','copilot'], file:['go','progress'], user:['go','profile'], cal:['go','visit'],
+  chat:['go','copilot'], file:['go','documents'], user:['go','profile'], cal:['go','visit'],
   filter:['sheet','filters'], card:['go','progress'], tool:['sheet','service'],
   heart:['toast','Saved to your shortlist'], plus:['toast','Attachment added'],
   check:['toast','Confirmed'], star:['toast','Thank you — your rating was recorded'],
   gift:['toast','Reward reserved'], shield:['toast','Verification requested'],
   lock:['toast','Opening your privacy controls'], pin:['go','map'],
-  door:['go','models'], cube:['go','masterplan'], play:['go','aerial']
+  door:['go','models'], cube:['go','models'], play:['go','project']
 };
 const SRCH_SAY = {
   splash:'Enter your mobile number to receive a code',
